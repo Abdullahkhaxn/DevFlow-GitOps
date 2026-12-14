@@ -246,9 +246,3 @@ For rollback, restore the previous configuration version from Git and redeploy t
 
 DevFlow GitOps provides a version-controlled deployment configuration for the DevFlow application. Docker Compose manages application and supporting services, while Prometheus, Grafana and cAdvisor provide container monitoring and alerting capabilities.
 
-
-## GitOps Verification
-- GitOps configuration is maintained in a separate Git repository.
-- Changes are version-controlled through Git commits.
-- Previous configurations can be restored using Git revert.
-
