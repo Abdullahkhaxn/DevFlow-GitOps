@@ -1,0 +1,4 @@
+.env
+.env.*
+!.env.postgres.example
+!.env.docker.example
