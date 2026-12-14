@@ -19,7 +19,7 @@ services:
       retries: 5
 
   api:
-    image: abdullahkhn12/devflow-api:jenkins-9
+    image: abdullahkhn12/devflow-api:latest
     container_name: devflow-api
     restart: unless-stopped
     env_file:
