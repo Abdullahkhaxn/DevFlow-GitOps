@@ -19,7 +19,7 @@ services:
       retries: 5
 
   api:
-    image: abdullahkhn12/devflow-api:latest
+    image: abdullahkhn12/devflow-api:jenkins-9
     container_name: devflow-api
     restart: unless-stopped
     env_file:
@@ -50,12 +50,15 @@ services:
     image: grafana/grafana:latest
     container_name: devflow-grafana
     restart: unless-stopped
+    env_file:
+      - .env.grafana
     ports:
       - "3000:3000"
     volumes:
       - devflow-grafana-data:/var/lib/grafana
     depends_on:
       - prometheus
+
 
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:latest
@@ -74,3 +77,5 @@ volumes:
   devflow-postgres-data:
   devflow-prometheus-data:
   devflow-grafana-data:
+    external: true
+    name: devflow_devflow-grafana-data
